@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import getpass
 import json
+import secrets
 import sys
 from typing import List
 
@@ -60,6 +61,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_dec.add_argument("input", help="Encrypted .aok file")
     p_dec.add_argument("output", help="Destination decrypted plaintext file")
     p_dec.add_argument("-p", "--password", help="Passphrase (prompts interactively if omitted)")
+
+    p_key = sub.add_parser("keygen", help="Generate a cryptographically secure random key or passphrase")
+    p_key.add_argument("-b", "--bytes", dest="num_bytes", type=int, default=32, help="Entropy in bytes (default: 32)")
+    p_key.add_argument("--format", choices=["urlsafe", "hex"], default="urlsafe", help="Output encoding format")
 
     return parser
 
@@ -130,6 +135,16 @@ def main(argv: List[str] | None = None) -> int:
                 print(json.dumps(res, indent=2))
             else:
                 print(f"[+] HMAC Verified & Decrypted {res['bytes_decrypted']} bytes -> {res['output']}")
+            return 0
+
+        if args.command == "keygen":
+            if args.num_bytes < 16 or args.num_bytes > 128:
+                raise ValueError("Key entropy must be between 16 and 128 bytes.")
+            token = secrets.token_hex(args.num_bytes) if args.format == "hex" else secrets.token_urlsafe(args.num_bytes)
+            if args.json:
+                print(json.dumps({"bytes": args.num_bytes, "format": args.format, "key": token}, indent=2))
+            else:
+                print(token)
             return 0
 
     except IntegrityError as exc:
