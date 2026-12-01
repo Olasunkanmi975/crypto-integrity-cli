@@ -53,6 +53,9 @@ python crypto_cli.py audit ./configs baseline.json
 # 4. Authenticated AES-256-CBC encryption & decryption
 python crypto_cli.py encrypt sensitive.pdf sensitive.aok
 python crypto_cli.py decrypt sensitive.aok restored.pdf
+
+# 5. Generate a cryptographically secure random passphrase or key
+python crypto_cli.py keygen --bytes 32 --format urlsafe
 ```
 
 Add `--json` before any subcommand for structured JSON output in CI/CD pipelines.
