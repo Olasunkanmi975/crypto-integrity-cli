@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-integrity-cli"
+version = "1.1.0"
+description = "Authenticated AES-256-CBC (PBKDF2 + Encrypt-then-MAC) encryption & chunked SHA-256 integrity CLI."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Abubakar Olasunkanmi Kamarudeen" }]
+dependencies = ["cryptography>=42.0.0"]
+
+[project.scripts]
+crypto-integrity = "crypto_integrity.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
