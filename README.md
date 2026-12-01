@@ -1,5 +1,6 @@
 # Cryptographic File Integrity & Hashing CLI
 
+[![CI](https://github.com/Olasunkanmi975/crypto-integrity-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Olasunkanmi975/crypto-integrity-cli/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Cipher](https://img.shields.io/badge/Encryption-AES--256--CBC%20%2B%20HMAC--SHA256-10B981?style=flat-square)](https://cryptography.io/)
 [![KDF](https://img.shields.io/badge/KDF-PBKDF2--HMAC--SHA256-0EA5E9?style=flat-square)](https://datatracker.ietf.org/doc/html/rfc2898)
