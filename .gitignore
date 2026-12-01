@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.aok
+integrity_manifest.json
+.pytest_cache/
